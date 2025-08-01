@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Hizmet Platformu</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-tools"></i>
+                <span>HizmetPro</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Ana Sayfa</a>
+                <a href="#services" class="nav-link">Hizmetler</a>
+                <a href="#about" class="nav-link">Hakkımızda</a>
+                <a href="#contact" class="nav-link">İletişim</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-secondary" onclick="showLoginModal()">Giriş Yap</button>
+                <button class="btn-primary" onclick="showRegisterModal()">Kayıt Ol</button>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">İhtiyacınız Olan Hizmete <span class="highlight">Anında Ulaşın</span></h1>
+                <p class="hero-description">Boya, temizlik, nakliyat, elektrik ve tesisatçı hizmetleri için güvenilir profesyonelleri bulun. Hızlı, güvenli ve kaliteli hizmet garantisi.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-large" onclick="scrollToServices()">Hizmetleri Keşfet</button>
+                    <button class="btn-secondary btn-large" onclick="showRegisterModal()">Hizmet Sağlayıcısı Ol</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-card">
+                    <i class="fas fa-star"></i>
+                    <span>4.9/5 Müşteri Memnuniyeti</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hizmet Kategorilerimiz</h2>
+                <p>Profesyonel hizmet sağlayıcılarımızla ihtiyaçlarınızı karşılayın</p>
+            </div>
+                <div class="services-grid" id="services-grid">
+                    <!-- Services will be loaded dynamically -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-paint-roller"></i>
+                        </div>
+                        <h3>Boya Hizmetleri</h3>
+                        <p>İç ve dış cephe boyama hizmetleri</p>
+                        <button class="btn-primary" onclick="viewServiceProviders(1)">
+                            Hizmet Sağlayıcıları
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-broom"></i>
+                        </div>
+                        <h3>Temizlik Hizmetleri</h3>
+                        <p>Ev, ofis ve inşaat sonrası temizlik</p>
+                        <button class="btn-primary" onclick="viewServiceProviders(2)">
+                            Hizmet Sağlayıcıları
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Nakliyat Hizmetleri</h3>
+                        <p>Evden eve ve ofis taşımacılığı</p>
+                        <button class="btn-primary" onclick="viewServiceProviders(3)">
+                            Hizmet Sağlayıcıları
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Elektrik Hizmetleri</h3>
+                        <p>Elektrik tesisatı ve arıza giderme</p>
+                        <button class="btn-primary" onclick="viewServiceProviders(4)">
+                            Hizmet Sağlayıcıları
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <h3>Tesisatçı Hizmetleri</h3>
+                        <p>Su tesisatı ve kombi bakımı</p>
+                        <button class="btn-primary" onclick="viewServiceProviders(5)">
+                            Hizmet Sağlayıcıları
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>Mantolama Hizmetleri</h3>
+                        <p>Bina dış cephe mantolama ve izolasyon</p>
+                        <button class="btn-primary" onclick="viewServiceProviders(6)">
+                            Hizmet Sağlayıcıları
+                        </button>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Neden Bizi Seçmelisiniz?</h2>
+                <p>Güvenilir ve kaliteli hizmet deneyimi için</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Güvenilir Hizmet</h3>
+                    <p>Tüm hizmet sağlayıcılarımız kimlik ve referans kontrolünden geçer</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Hızlı Randevu</h3>
+                    <p>Anında randevu oluşturun ve hizmet alın</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Kalite Garantisi</h3>
+                    <p>Müşteri değerlendirmeleri ile kaliteli hizmet garantisi</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>7/24 Destek</h3>
+                    <p>Her zaman yanınızdayız, canlı destek hizmeti</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Giriş Yap</h2>
+                <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginUsername">Kullanıcı Adı</label>
+                    <input type="text" id="loginUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Şifre</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Giriş Yap</button>
+            </form>
+            <p class="auth-switch">Hesabınız yok mu? <a href="#" onclick="switchToRegister()">Kayıt Ol</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Kayıt Ol</h2>
+                <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            </div>
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerFullName">Ad Soyad</label>
+                    <input type="text" id="registerFullName" name="full_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerUsername">Kullanıcı Adı</label>
+                    <input type="text" id="registerUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">E-posta</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Telefon</label>
+                    <input type="tel" id="registerPhone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Şifre</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerUserType">Hesap Türü</label>
+                    <select id="registerUserType" name="user_type">
+                        <option value="customer">Müşteri</option>
+                        <option value="provider">Hizmet Sağlayıcı</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Kayıt Ol</button>
+            </form>
+            <p class="auth-switch">Zaten hesabınız var mı? <a href="#" onclick="switchToLogin()">Giriş Yap</a></p>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+            <span>Canlı Destek</span>
+            <i class="fas fa-chevron-up" id="chatToggle"></i>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message support-message">
+                    <div class="message-content">
+                        <p>Merhaba! Size nasıl yardımcı olabilirim?</p>
+                        <span class="message-time">Şimdi</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatMessageInput" placeholder="Mesajınızı yazın...">
+                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard (Hidden by default) -->
+    <div id="userDashboard" class="dashboard" style="display: none;">
+        <div class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <h3 id="userFullName">Kullanıcı Adı</h3>
+                <span id="userType">Müşteri</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="appointments">
+                    <i class="fas fa-calendar"></i> Randevularım
+                </a>
+                <a href="#" class="nav-item" data-section="services">
+                    <i class="fas fa-tools"></i> Hizmetler
+                </a>
+                <a href="#" class="nav-item" data-section="profile">
+                    <i class="fas fa-user"></i> Profil
+                </a>
+                <a href="#" class="nav-item" data-section="support">
+                    <i class="fas fa-headset"></i> Destek
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Çıkış
+                </a>
+            </nav>
+        </div>
+        <div class="dashboard-content">
+            <div id="appointmentsSection" class="dashboard-section active">
+                <h2>Randevularım</h2>
+                <div id="appointmentsList"></div>
+            </div>
+            <div id="servicesSection" class="dashboard-section">
+                <h2>Hizmet Sağlayıcıları</h2>
+                <div id="providersList"></div>
+            </div>
+            <div id="profileSection" class="dashboard-section">
+                <h2>Profil Bilgileri</h2>
+                <form id="profileForm" class="profile-form">
+                    <!-- Profile form will be populated dynamically -->
+                </form>
+            </div>
+            <div id="supportSection" class="dashboard-section">
+                <h2>Destek Talepleri</h2>
+                <div id="supportTickets"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-tools"></i>
+                        <span>HizmetPro</span>
+                    </div>
+                    <p>Güvenilir hizmet sağlayıcıları ile buluşmanın en kolay yolu.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Hizmetler</h3>
+                    <ul>
+                        <li><a href="#">Boya Hizmetleri</a></li>
+                        <li><a href="#">Temizlik Hizmetleri</a></li>
+                        <li><a href="#">Nakliyat Hizmetleri</a></li>
+                        <li><a href="#">Elektrik Hizmetleri</a></li>
+                        <li><a href="#">Tesisatçı Hizmetleri</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Destek</h3>
+                    <ul>
+                        <li><a href="#">Yardım Merkezi</a></li>
+                        <li><a href="#">İletişim</a></li>
+                        <li><a href="#">SSS</a></li>
+                        <li><a href="#">Gizlilik Politikası</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>İletişim</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +90 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> info@hizmetpro.com</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HizmetPro. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+    <!-- About Us Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Hakkımızda</h2>
+                <p>Misyonumuz, vizyonumuz ve değerlerimiz</p>
+            </div>
+            <div class="about-content">
+                <h3>Misyonumuz</h3>
+                <p>Yerel hizmet sağlayıcıları ile hizmet arayanları güvenilir, hızlı ve şeffaf bir platformda buluşturarak, herkesin hayatını kolaylaştırmak ve yerel ekonomiyi desteklemektir.</p>
+                <h3>Vizyonumuz</h3>
+                <p>Türkiye'nin en güvenilir ve tercih edilen yerel hizmet platformu olmak, teknolojik yeniliklerle hizmet sektörüne değer katmak ve topluma fayda sağlamaktır.</p>
+                <h3>Değerlerimiz</h3>
+                <ul>
+                    <li><strong>Güvenilirlik:</strong> Tüm hizmet sağlayıcılarımızı titizlikle seçer ve doğrularız.</li>
+                    <li><strong>Şeffaflık:</strong> Fiyatlandırma, yorumlar ve derecelendirmeler konusunda tam şeffaflık sunarız.</li>
+                    <li><strong>Kullanıcı Odaklılık:</strong> Kullanıcılarımızın ihtiyaçlarını ön planda tutar, sürekli geri bildirimlerle kendimizi geliştiririz.</li>
+                    <li><strong>Yenilikçilik:</strong> Teknolojiyi kullanarak hizmet süreçlerini sürekli iyileştirir ve yeni çözümler sunarız.</li>
+                    <li><strong>Toplumsal Fayda:</strong> Yerel esnafı destekleyerek ve istihdama katkıda bulunarak topluma değer katarız.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>İletişim</h2>
+                <p>Bize ulaşmaktan çekinmeyin</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>İletişim Bilgileri</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Örnek Mah. Örnek Cad. No:123, Örnek Şehir, Türkiye</p>
+                    <p><i class="fas fa-phone"></i> +90 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@hizmetpro.com</p>
+                    <p><i class="fas fa-clock"></i> Çalışma Saatleri: Pzt-Cum 09:00 - 18:00</p>
+                </div>
+                <div class="contact-form">
+                    <h3>Bize Mesaj Gönderin</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Adınız Soyadınız</label>
+                            <input type="text" id="contactName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">E-posta Adresiniz</label>
+                            <input type="email" id="contactEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Konu</label>
+                            <input type="text" id="contactSubject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Mesajınız</label>
+                            <textarea id="contactMessage" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Mesaj Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
